@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Copy Function</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+        .copy-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test Copy Button</h1>
+        <p>ทดสอบปุ่ม Copy ว่าทำงานได้หรือไม่</p>
+
+        <pre id="test-content"># 🔥 TEST CONTENT
+
+## นี่คือเนื้อหาทดสอบ
+
+- รายการที่ 1
+- รายการที่ 2
+- รายการที่ 3
+
+✅ ถ้า copy ได้จะขึ้น Success
+❌ ถ้า copy ไม่ได้จะขึ้น Error</pre>
+
+        <button class="copy-btn" onclick="testCopy(this)">📋 Test Copy</button>
+
+        <div id="status" class="status"></div>
+
+        <h2>Test Paste Area:</h2>
+        <textarea id="paste-area" rows="10" style="width: 100%; padding: 10px;" placeholder="ลอง paste ที่นี่เพื่อตรวจสอบว่า copy สำเร็จหรือไม่"></textarea>
+    </div>
+
+    <script>
+        function testCopy(button) {
+            const element = document.getElementById('test-content');
+            const statusDiv = document.getElementById('status');
+
+            if (!element) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = '❌ Error: ไม่พบ element';
+                return;
+            }
+
+            const text = element.textContent;
+            console.log('Text to copy:', text);
+
+            // Method 1: Try modern clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    console.log('Clipboard API success');
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = '✅ Success: คัดลอกสำเร็จด้วย Clipboard API';
+
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '✅ Copied!';
+                    button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.style.background = '';
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Clipboard API failed:', err);
+                    fallbackCopy(text, button, statusDiv);
+                });
+            } else {
+                console.log('Clipboard API not available');
+                fallbackCopy(text, button, statusDiv);
+            }
+        }
+
+        function fallbackCopy(text, button, statusDiv) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.opacity = "0";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    console.log('Fallback copy success');
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = '✅ Success: คัดลอกสำเร็จด้วย execCommand';
+
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '✅ Copied!';
+                    button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.style.background = '';
+                    }, 2000);
+                } else {
+                    console.log('Fallback copy failed');
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ Error: execCommand ล้มเหลว';
+                }
+            } catch (err) {
+                console.error('execCommand error:', err);
+                statusDiv.className = 'status error';
+                statusDiv.textContent = '❌ Error: ' + err.message;
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        // Test browser capabilities on load
+        window.onload = function() {
+            console.log('Browser capabilities:');
+            console.log('navigator.clipboard:', !!navigator.clipboard);
+            console.log('navigator.clipboard.writeText:', !!(navigator.clipboard && navigator.clipboard.writeText));
+            console.log('document.execCommand:', !!document.execCommand);
+        };
+    </script>
+</body>
+</html>

@@ -713,7 +713,7 @@
                             <span>🎯</span>
                             <span>FACEBOOK POST TEMPLATES ที่ทำเงินจริง</span>
                         </span>
-                        <button class="copy-btn" onclick="copyFacebookTemplates()">
+                        <button class="copy-btn" onclick="copyFacebookTemplates(this)">
                             <span>📋</span>
                             <span>Copy Templates</span>
                         </button>
@@ -1909,24 +1909,68 @@ Copy template นี้ → แทนที่ [Product/Category] → ได้ 
                 });
             }
 
-            function copyFacebookTemplates() {
+            function copyFacebookTemplates(button) {
                 const element = document.getElementById('facebook-templates');
-                const button = event.target.closest('.copy-btn');
+                if (!element) {
+                    console.error('Element facebook-templates not found');
+                    alert('เกิดข้อผิดพลาด: ไม่พบ templates');
+                    return;
+                }
+
                 const text = element.textContent;
 
-                navigator.clipboard.writeText(text).then(() => {
-                    const originalText = button.innerHTML;
-                    button.innerHTML = '<span>✅</span><span>Copied!</span>';
-                    button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+                // ทดสอบ copy โดยใช้ fallback method
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        const originalText = button.innerHTML;
+                        button.innerHTML = '<span>✅</span><span>Copied!</span>';
+                        button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
 
-                    setTimeout(() => {
-                        button.innerHTML = originalText;
-                        button.style.background = '';
-                    }, 2000);
-                }).catch(err => {
-                    console.error('Failed to copy text: ', err);
+                        setTimeout(() => {
+                            button.innerHTML = originalText;
+                            button.style.background = '';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Clipboard API failed:', err);
+                        fallbackCopyTextToClipboard(text, button);
+                    });
+                } else {
+                    fallbackCopyTextToClipboard(text, button);
+                }
+            }
+
+            function fallbackCopyTextToClipboard(text, button) {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.top = "0";
+                textArea.style.left = "0";
+                textArea.style.position = "fixed";
+                textArea.style.opacity = "0";
+
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        const originalText = button.innerHTML;
+                        button.innerHTML = '<span>✅</span><span>Copied!</span>';
+                        button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+
+                        setTimeout(() => {
+                            button.innerHTML = originalText;
+                            button.style.background = '';
+                        }, 2000);
+                    } else {
+                        alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
+                    }
+                } catch (err) {
+                    console.error('Fallback copy failed:', err);
                     alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
-                });
+                }
+
+                document.body.removeChild(textArea);
             }
 
             // Initialize first tab as active
