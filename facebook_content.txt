@@ -1,0 +1,136 @@
+1. **Hook แรก (5-7 คำ):**
+   สร้าง Pain Point ที่โดนใจกลุ่มเป้าหมายทันที
+   ตัวอย่าง: "ทิชชู่หมดตอนสำคัญทุกที 😤"
+
+2. **Story (3-4 บรรทัด):**
+   เล่าประสบการณ์ที่ Relate ได้
+   ใช้คำว่า "ใครเป็นบ้าง?" เพื่อสร้าง Engagement
+
+3. **Solution:**
+   แนะนำสินค้าแบบไม่ Hard Sell
+   "จนได้ลอง [ชื่อสินค้า]..."
+
+4. **Benefit Points:**
+   3 ข้อ ใช้ Emoji และตัวเลข
+   ✅ Benefit 1 (ระบุตัวเลข/ผลลัพธ์)
+   ✅ Benefit 2 (ระบุตัวเลข/ผลลัพธ์)
+   ✅ Benefit 3 (ระบุตัวเลข/ผลลัพธ์)
+
+5. **Social Proof:**
+   "ขายไปแล้ว X ชิ้น" หรือ "Rating X ดาว จาก X รีวิว"
+
+6. **Urgency/Scarcity:**
+   ⏰ "โปรถึงวันที่..."
+   🔥 "เหลือแค่ X ชิ้น"
+   💸 "ลดพิเศษ X%"
+
+7. **CTA ที่ชัดเจน:**
+   👉 "คลิกดูรายละเอียด: [Link]"
+   หรือ "Comment สนใจ แล้วส่ง Link ให้"
+
+8. **Hashtags (5-7 ตัว):**
+   - Trending: #[hashtag ที่กำลังฮิต] x2
+   - Niche: #[specific ของสินค้า] x2
+   - Brand: #[แบรนด์] x1
+   - General: #[ทั่วไป] x2
+
+## ตัวอย่าง Template:
+
+```
+[Hook ที่ดึงดูดใจ] 😱
+
+[เล่า Pain Point ที่เจอ 2-3 บรรทัด พร้อม Story สั้นๆ]
+
+ใครเคยเจอแบบนี้บ้าง? 🙋‍♀️
+
+จนได้ลอง [ชื่อสินค้า] ปัญหาหมดไป!
+
+✅ [ประโยชน์ที่ 1 + ตัวเลข]
+✅ [ประโยชน์ที่ 2 + ตัวเลข]
+✅ [ประโยชน์ที่ 3 + ตัวเลข]
+
+📊 ยอดขายล่าสุด: [ตัวเลข] ชิ้น! | ⭐ Rating: [X.X] ดาว
+
+💰 ราคาปกติ [X] บาท → ลดเหลือแค่ [X] บาท
+⏰ โปรสุดท้าย! วันที่ [XX] นี้เท่านั้น
+🔥 เหลือแค่ [XX] ชิ้น!
+
+👉 คลิกดูรายละเอียด: [Affiliate Link]
+💬 หรือ Comment "สนใจ" แล้วจะส่ง Link ให้!
+
+#[hashtag1] #[hashtag2] #[hashtag3] #[hashtag4] #[hashtag5]
+```
+
+## 🎯 Power Psychology Triggers:
+
+### 1. FOMO (Fear of Missing Out):
+- "โปรนี้ปีหน้าอาจไม่มี"
+- "Stock เหลือน้อย"
+- "ราคานี้แค่ X วันเท่านั้น"
+
+### 2. Authority & Social Proof:
+- "แบรนด์ที่ดาราใช้"
+- "อันดับ 1 ใน Category"
+- "X,XXX คนซื้อแล้ว"
+
+### 3. Loss Aversion:
+- "ประหยัดได้ X บาท"
+- "ไม่ต้องเสียเวลา X"
+- "หยุดปัญหา X ได้ตลอดกาล"
+
+### 4. Instant Gratification:
+- "รับของวันนี้"
+- "ผลลัพธ์ทันที"
+- "ส่งฟรี 2 ชม."
+
+## 📱 Mobile Optimization:
+
+- ย่อหน้าสั้นๆ (3-4 บรรทัด/ย่อหน้า)
+- ใช้ Emoji ทำ Visual Break
+- CTA อยู่กลางและท้ายโพสต์
+- Link สั้น แต่จำได้ง่าย
+
+## 🔥 Engagement Hacks:
+
+1. **Question Hooks:**
+   - "ใครเคยเจอบ้าง?"
+   - "เอาจริงใครอยากได้?"
+   - "มีใครลองแล้วไหม?"
+
+2. **Comment Bait:**
+   - "Tag คนที่ต้องการ"
+   - "Comment อีโมจิที่รู้สึก"
+   - "เล่าประสบการณ์กัน"
+
+3. **Share Triggers:**
+   - "แชร์ให้คนที่ต้องการ"
+   - "Save ไว้อ่านทีหลัง"
+   - "ข้อมูลดีๆ ที่ควรรู้"
+
+## 💡 Advanced Tricks:
+
+### A/B Testing Ideas:
+- Hook: Question vs Statement
+- Emoji: Lots vs Minimal
+- Length: Short vs Long
+- CTA: Link vs Comment
+- Posting Time: Morning vs Evening
+
+### Conversion Boosters:
+- รูปสวย High-Quality
+- Video ดีกว่าภาพ (3x Engagement)
+- Go Live ขายของ (10x Reach)
+- Stories + Highlights
+- Reels สำหรับ Reach ใหม่
+
+## 📊 Performance Standards:
+
+Target Metrics:
+- Reach: >1,000 คน/โพสต์
+- Engagement Rate: >5%
+- Click-Through Rate: >1%
+- Conversion Rate: >2%
+- Cost Per Click: <10 บาท
+
+## 🤖 PRO TIP:
+Copy Template นี้ → แทนที่ [ข้อมูลในวงเล็บ] → ได้โพสต์คุณภาพสูงทันที!

@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompts ขั้นเทพ - Affiliate Marketing</title>
+    <link rel="icon" type="image/png" href="logo_64-removebg-preview.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans Thai', -apple-system, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0.1;
+        }
+        
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255,215,0,0.5); }
+            50% { box-shadow: 0 0 60px rgba(255,215,0,0.8), 0 0 100px rgba(255,215,0,0.3); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 100%);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255,215,0,0.3);
+            animation: glow 3s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '🤖';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.05;
+            top: -100px;
+            right: -100px;
+            animation: pulse 3s infinite;
+        }
+        
+        .main-title {
+            font-size: 4em;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            font-weight: 900;
+            animation: pulse 2s infinite;
+        }
+        
+        .sub-title {
+            font-size: 1.8em;
+            color: #FFA500;
+            margin-bottom: 30px;
+        }
+        
+        .value-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF1744 0%, #F50057 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 10px 30px rgba(245,0,87,0.5);
+        }
+        
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #999;
+            border: 2px solid #333;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            border-color: #FFD700;
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.5);
+        }
+        
+        .tab-btn:hover:not(.active) {
+            border-color: #FFD700;
+            color: #FFD700;
+            transform: translateY(-3px);
+        }
+        
+        /* Content Sections */
+        .tab-content {
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Prompt Card */
+        .prompt-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 2px solid #333;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .prompt-card:hover {
+            border-color: #FFD700;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(255,215,0,0.2);
+        }
+        
+        .prompt-card.premium {
+            border-color: #FFD700;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%),
+                        linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,165,0,0.1) 100%);
+        }
+        
+        .prompt-card.premium::before {
+            content: '💎 PREMIUM';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .prompt-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #333;
+        }
+        
+        .prompt-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .prompt-info {
+            flex: 1;
+        }
+        
+        .prompt-title {
+            font-size: 2em;
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .prompt-desc {
+            color: #999;
+            font-size: 1.1em;
+        }
+        
+        .prompt-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: rgba(255,215,0,0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+        
+        .stat-value {
+            font-size: 1.5em;
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            position: relative;
+            overflow: auto;
+            max-height: 600px;
+        }
+        
+        .code-block pre {
+            color: #0F0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .code-title {
+            color: #FFD700;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .copy-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
+        }
+        
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+        
+        /* Examples Section */
+        .examples-section {
+            background: rgba(255,215,0,0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+        
+        .examples-title {
+            color: #FFD700;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .example-item {
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #FFD700;
+        }
+        
+        .example-label {
+            color: #FFA500;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .example-text {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        /* Tips Section */
+        .tips-box {
+            background: linear-gradient(135deg, rgba(76,175,80,0.1) 0%, rgba(69,160,73,0.1) 100%);
+            border: 2px solid #4CAF50;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .tips-title {
+            color: #4CAF50;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tips-list {
+            color: #aaa;
+            line-height: 2;
+            list-style: none;
+        }
+        
+        .tips-list li {
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .tips-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, rgba(255,23,68,0.1) 0%, rgba(245,0,87,0.1) 100%);
+            border: 2px solid #FF1744;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .warning-title {
+            color: #FF1744;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .warning-text {
+            color: #ffaaaa;
+            line-height: 1.6;
+        }
+        
+        /* Success Stories */
+        .success-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .success-card {
+            background: linear-gradient(135deg, rgba(255,215,0,0.05) 0%, rgba(255,165,0,0.05) 100%);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .success-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.2);
+        }
+        
+        .success-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .success-name {
+            color: #FFD700;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .success-role {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .success-result {
+            background: rgba(76,175,80,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            color: #4CAF50;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2em;
+        }
+        
+        /* Floating Button */
+        .float-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.5);
+            animation: pulse 2s infinite;
+            z-index: 1000;
+            border: none;
+        }
+        
+        .float-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #1a1a1a;
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #FF1744;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-close:hover {
+            background: #F50057;
+            transform: rotate(90deg);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .prompt-card {
+                padding: 20px;
+            }
+            
+            .code-block {
+                padding: 20px;
+            }
+            
+            .success-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #FFD700;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Typing Effect */
+        .typing {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #FFD700;
+            animation: typing 3s steps(40, end), blink 0.5s step-end infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <a href="index.html" style="position: absolute; top: 20px; left: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3); transition: all 0.3s ease; z-index: 1000;">
+                🏠 กลับหน้าหลัก
+            </a>
+            <img src="logo_64-removebg-preview.png" alt="Logo" style="width: 80px; height: 80px; margin-bottom: 20px;">
+            <h1 class="main-title">⚡ AI Prompts ขั้นเทพ</h1>
+            <p class="sub-title">Copy → Paste → ทำเงิน 10,000+ บาท/เดือน</p>
+            <div class="value-badge">
+                💎 มูลค่า 15,000 บาท ให้ฟรี!
+            </div>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('facebook')">
+                📱 Facebook Viral
+            </button>
+            <button class="tab-btn" onclick="showTab('video')">
+                🎬 Video Script
+            </button>
+            <button class="tab-btn" onclick="showTab('research')">
+                🔍 Product Research
+            </button>
+            <button class="tab-btn" onclick="showTab('calendar')">
+                📅 Content Calendar
+            </button>
+        </div>
+        
+        <!-- Tab Contents -->
+        <!-- Facebook Tab -->
+        <div id="facebook" class="tab-content active">
+            <div class="prompt-card premium">
+                <div class="prompt-header">
+                    <div class="prompt-icon">📱</div>
+                    <div class="prompt-info">
+                        <h2 class="prompt-title">Facebook Viral Post Generator</h2>
+                        <p class="prompt-desc">สร้างโพสต์ CTR 10%+ ภายใน 2 นาที</p>
+                    </div>
+                </div>
+                
+                <div class="prompt-stats">
+                    <div class="stat">
+                        <div class="stat-value">10%+</div>
+                        <div class="stat-label">CTR Rate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">3-5%</div>
+                        <div class="stat-label">Conversion</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">Shares/Post</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">15,000฿</div>
+                        <div class="stat-label">มูลค่า Prompt</div>
+                    </div>
+                </div>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <span>🎯</span>
+                            <span>FACEBOOK POST TEMPLATES ที่ทำเงินจริง</span>
+                        </span>
+                        <button class="copy-btn" onclick="copyPrompt(this, 'facebook-templates')">
+                            <span>📋</span>
+                            <span>Copy Templates</span>
+                        </button>
+                    </div>
+                    <pre id="facebook-templates"># 🔥 FACEBOOK POST TEMPLATES ที่ทำเงินจริง
+
+## 📋 Template 1: Problem-Solution Format (CTR 12%+)
+
+```
+😤 [ปัญหาที่ทุกคนเจอ] ทุกครั้ง!
+
+ใครเป็นบ้าง? 👇
+- [สถานการณ์ที่ 1]
+- [สถานการณ์ที่ 2]
+- [สถานการณ์ที่ 3]
+
+จนได้ลอง [ชื่อสินค้า] ปัญหาหมดไป!
+
+✅ [ประโยชน์ 1 + ตัวเลข]
+✅ [ประโยชน์ 2 + ตัวเลข]
+✅ [ประโยชน์ 3 + ตัวเลข]
+
+📊 ขายไปแล้ว [X,XXX] ชิ้น! | ⭐ [X.X] ดาว
+
+💰 ปกติ [XXX] บาท → ลดเหลือ [XXX] บาท
+⏰ โปรหมดวันที่ [XX/XX] นี้เท่านั้น!
+🔥 เหลือแค่ [XX] ชิ้นสุดท้าย!
+
+👉 คลิกดูรายละเอียด: [Link]
+💬 หรือ Comment "สนใจ" รับ Link ทันที!
+
+#[trending1] #[niche1] #[brand] #[general1] #[trending2]
+```
+
+---
+
+## 🎯 Template 2: Before/After Story (CTR 15%+)
+
+```
+🤯 จาก [สถานการณ์แย่] → [ผลลัพธ์ดี] ใน [เวลา]!
+
+Before: [เล่าปัญหาเดิม 2-3 บรรทัด]
+
+After ใช้ [สินค้า]:
+🟢 [การเปลี่ยนแปลง 1]
+🟢 [การเปลี่ยนแปลง 2]
+🟢 [การเปลี่ยนแปลง 3]
+
+"[คำพูดรีวิวจากลูกค้า]" - [ชื่อลูกค้า]
+
+🏆 [Achievement/รางวัล] ที่ได้รับ
+📈 [ตัวเลขผลลัพธ์] ใน [ระยะเวลา]
+
+💎 ราคาพิเศษ [XXX] บาท (จาก [XXX] บาท)
+⚡ ส่งฟรี ถึงหน้าบ้าน!
+🎁 แถมฟรี [ของแถม]
+
+👆 สั่งเลย: [Link]
+
+#[category] #[problem] #[solution] #[results] #[brand]
+```
+
+---
+
+## 🔥 Template 3: FOMO Urgency (CTR 18%+)
+
+```
+🚨 BREAKING: [สินค้า] หมดใน 2 ชั่วโมง!
+
+⚠️ เพิ่งได้ข่าว:
+- Stock เหลือแค่ [XX] ชิ้น
+- โปร [XX]% หมดเที่ยงคืนนี้
+- ไม่มีเพิ่มอีกรอบ!
+
+📊 สถิติที่น่าตกใจ:
+- [X,XXX] คนสั่งในวันนี้
+- ขายเกลี้ยงใน [XX] นาที
+- เป็นของขาดตลาดไปแล้ว [XX] ครั้ง
+
+💰 ราคาปกติ [XXX] บาท
+🎯 วันนี้เท่านั้น [XXX] บาท (-[XX]%)
+
+⏰ เหลือเวลาอีก:
+23:59:45... ⏳
+
+🔴 SOLD OUT แน่นอน!
+👆 สั่งก่อนหมด: [Link]
+
+อย่าเสียใจทีหลัง! 😭
+
+#[urgent] #[limited] #[sale] #[flashsale] #[soldout]
+```
+
+---
+
+## 📈 Template 4: Social Proof Authority (CTR 14%+)
+
+```
+🏆 ทำไม [celebrity/expert] ถึงใช้ [สินค้า]?
+
+🌟 คำยืนยันจาก:
+- [ชื่อเซเลบ]: "[quote]"
+- [ชื่อหมอ]: "[professional opinion]"
+- [ชื่อ influencer]: "[testimonial]"
+
+📊 สถิติที่พิสูจน์:
+✅ [XX]% ของผู้เชี่ยวชาญแนะนำ
+✅ อันดับ 1 ใน [category] มา [XX] ปี
+✅ รางวัล [award name] ปี [year]
+
+💎 คุณสมบัติพิเศษ:
+🔸 [feature 1] - เหมือน [comparison]
+🔸 [feature 2] - ดีกว่า [competitor] [XX] เท่า
+🔸 [feature 3] - ประหยัด [amount] ต่อปี
+
+💝 ราคา VIP [XXX] บาท (ปกติ [XXX] บาท)
+🎁 โค้ด [CODE] ลดเพิ่ม [XX]%
+
+👑 สั่งแบบ VIP: [Link]
+
+#[authority] #[celebrity] #[premium] #[quality] #[expert]
+```
+
+---
+
+## 💰 Template 5: Value Stack (CTR 16%+)
+
+```
+🎁 มูลค่ารวม [XX,XXX] บาท → ให้ในราคา [X,XXX] บาท!
+
+📦 สิ่งที่คุณจะได้:
+
+1️⃣ [สินค้าหลัก] (มูลค่า [XXX] บาท)
+   - [feature 1]
+   - [feature 2]
+
+2️⃣ [ของแถม 1] (มูลค่า [XXX] บาท)
+   - [detail 1]
+   - [detail 2]
+
+3️⃣ [ของแถม 2] (มูลค่า [XXX] บาท)
+   - [detail 1]
+   - [detail 2]
+
+4️⃣ [bonus exclusive] (ไม่มีขายที่ไหน!)
+
+💸 รวมทั้งหมด [XX,XXX] บาท
+⚡ วันนี้เพียง [X,XXX] บาท เท่านั้น!
+
+📈 ประหยัดไปเลย [XX,XXX] บาท ([XX]% OFF!)
+
+🚀 คุ้มเวอร์! สั่งเลย: [Link]
+
+#[value] #[bundle] #[savings] #[deal] #[exclusive]
+```
+
+---
+
+## 🎯 Template 6: Question Hook Engagement (CTR 13%+)
+
+```
+❓ [คำถามที่ทำให้คิด] ใครตอบได้บ้าง?
+
+🤔 มาดูกัน:
+- Option A: [choice 1]
+- Option B: [choice 2]
+- Option C: [choice 3]
+
+💡 คำตอบคือ... [สร้างซัสเพนส์]
+
+ซึ่งเป็นเหตุผลที่ [สินค้า] ถึงดีขนาดนี้!
+
+🧠 วิทยาศาสตร์เบื้องหลัง:
+✅ [scientific fact 1]
+✅ [research result 2]
+✅ [expert opinion 3]
+
+👥 [XX,XXX] คนเลือก [สินค้า] แล้ว
+💯 [XX]% ยืนยันว่าคุ้มค่า
+
+💡 อยากรู้คำตอบเต็มๆ?
+👇 Comment "คำตอบ" รับ Link ทันที!
+
+หรือคลิก: [Link]
+
+#[question] #[curious] #[science] #[facts] #[mystery]
+```
+
+---
+
+## 🔥 Template 7: Trending Bandwagon (CTR 17%+)
+
+```
+🌊 ทำไมทั้ง TikTok กำลังบุกซื้อ [สินค้า]?
+
+📱 Viral Trends:
+🔥 #[hashtag1] - [XX]M Views
+🔥 #[hashtag2] - [XX]M Views
+🔥 #[hashtag3] - [XX]M Views
+
+👑 Top Creators ที่ใช้:
+- @[creator1] ([followers]M) - "[quote]"
+- @[creator2] ([followers]M) - "[quote]"
+- @[creator3] ([followers]M) - "[quote]"
+
+📊 ผลลัพธ์จาก TikTok:
+✨ [result 1] ภายใน [timeframe]
+✨ [result 2] ที่เห็นผลชัด
+✨ [result 3] ที่ไม่คาดคิด
+
+🚀 ก่อน Out of Trend:
+💰 ราคาเทรนด์ [XXX] บาท (ปกติ [XXX] บาท)
+📦 ส่งฟรี + ของแถม Exclusive!
+
+🎬 เข้าร่วม Trend: [Link]
+
+#[viral] #[tiktok] #[trending] #[creators] #[famous]
+```
+
+---
+
+## 💡 Advanced Copy Tricks:
+
+### 🧠 Psychology Triggers:
+1. **Pain Point** → สร้างความเจ็บปวด
+2. **Solution** → นำเสนอทางออก
+3. **Social Proof** → คนอื่นใช้แล้วดี
+4. **Urgency** → เร่งการตัดสินใจ
+5. **Authority** → ผู้เชี่ยวชาญรับรอง
+
+### 📱 Mobile Optimization:
+- ย่อหน้าสั้น 3-4 บรรทัด
+- Emoji ทำ Visual Break
+- CTA ชัดเจน เด่น
+- Font ใหญ่ อ่านง่าย
+
+### 🎯 A/B Testing Ideas:
+- Hook: Question vs Statement
+- Length: Short vs Long
+- CTA: Link vs Comment
+- Timing: Morning vs Evening
+- Emoji: Many vs Few
+
+---
+
+## 📊 Performance Benchmarks:
+
+✅ **CTR Target**: 10%+
+✅ **Engagement Rate**: 5%+
+✅ **Conversion Rate**: 2%+
+✅ **Reach**: 1,000+ per post
+✅ **Cost Per Click**: <10 บาท
+
+🚀 Copy Template → Replace [brackets] → Viral Post Ready!</pre>
+                </div>
+
+                <div class="tips-box">
+                    <div class="tips-title">
+                        <span>💡</span>
+                        <span>Pro Tips สำหรับ Facebook Posts</span>
+                    </div>
+                    <div class="tips-list">
+                        <li>ใช้ Template แล้วปรับให้เข้ากับ Brand Tone</li>
+                        <li>เทสต์ Hook หลายแบบเพื่อหา CTR สูงสุด</li>
+                        <li>เปลี่ยน Emoji ให้ตรงกับ Target Audience</li>
+                        <li>Post เวลา 12:00, 15:00, 19:00 เพื่อ Reach สูงสุด</li>
+                        <li>Reply Comment ภายใน 1 ชั่วโมงเพื่อ Boost Algorithm</li>
+                        <li>ใช้รูปภาพคุณภาพสูง เน้นสีสวยสดใส</li>
+                        <li>เพิ่ม Video หรือ Carousel เพื่อ Engagement สูงขึ้น</li>
+                    </div>
+                </div>
+
+                <div class="success-grid">
+                    <div class="success-card">
+                        <div class="success-avatar">📱</div>
+                        <div class="success-name">คุณเก่ง - FB Marketer</div>
+                        <div class="success-role">Fashion & Lifestyle</div>
+                        <div class="success-result">CTR 18% เฉลี่ย</div>
+                    </div>
+                    <div class="success-card">
+                        <div class="success-avatar">🚀</div>
+                        <div class="success-name">คุณมิน - Viral Expert</div>
+                        <div class="success-role">Tech & Gadgets</div>
+                        <div class="success-result">1M+ Reach/เดือน</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Script Tab -->
+        <div id="video" class="tab-content">
+            <div class="prompt-card premium">
+                <div class="prompt-header">
+                    <div class="prompt-icon">🎬</div>
+                    <div class="prompt-info">
+                        <h2 class="prompt-title">Video Script Generator ที่ Viral จริง</h2>
+                        <p class="prompt-desc">สร้าง Script สำหรับ TikTok, Reels, Shorts</p>
+                    </div>
+                </div>
+
+                <div class="prompt-stats">
+                    <div class="stat">
+                        <div class="stat-value">5M+</div>
+                        <div class="stat-label">Total Views</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">25%</div>
+                        <div class="stat-label">Viral Rate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">80%+</div>
+                        <div class="stat-label">Watch Time</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">22,000฿</div>
+                        <div class="stat-label">มูลค่า Framework</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <span>🎯</span>
+                            <span>VIRAL VIDEO SCRIPT FRAMEWORK</span>
+                        </span>
+                        <button class="copy-btn" onclick="copyPrompt(this, 'video-prompt')">
+                            <span>📋</span>
+                            <span>Copy Framework</span>
+                        </button>
+                    </div>
+                    <pre id="video-prompt"># 🎬 30-Second Viral Script Framework
+
+## 🎯 HOOK (0-3 วินาที) - ต้องหยุดมือเลื่อน!
+
+### 📍 Opening Lines ที่ Viral:
+- "❌ อย่าซื้อ [สินค้า] ก่อนดูนี้!"
+- "🤯 [ผลลัพธ์] ใน [เวลา] จากของแค่ [ราคา] บาท"
+- "😱 ทำไม [celebrity] ถึงใช้ [สินค้า] นี้?"
+- "🚨 [สถิติ/ข้อเท็จจริงที่น่าตกใจ]"
+
+### 📱 Visual Hook Ideas:
+- Product Drop/Throw แบบ Dramatic
+- Before/After Split Screen
+- หน้าตกใจแบบ Over-acting
+- เงินที่หล่นใส่กล้อง
+
+---
+
+## 💔 PROBLEM (3-8 วินาที) - สร้างความเจ็บปวด
+
+### 🎭 Emotional Pain Points:
+**Script:** "เคยรู้สึกไหม..."
+- [ปัญหาที่ 1] 😤
+- [ปัญหาที่ 2] 😡
+- [ปัญหาที่ 3] 😩
+
+**Visual Style:** Fast cuts, Dramatic music, Red filter
+
+### 💸 Loss Aversion:
+- "เสียเงินไปแล้ว [X] บาท"
+- "เสียเวลา [X] ชั่วโมง"
+- "พลาดโอกาส [X]"
+
+---
+
+## ✨ SOLUTION (8-18 วินาที) - เปิดเผยวิธีแก้
+
+### 🎪 Solution Reveal:
+**Script:** "จนผมเจอ [สินค้า]..."
+
+**Transition Effect:**
+- Color change (เทา → สี)
+- Music change (เศร้า → สนุก)
+- Face expression change
+
+### 📊 Benefits (สูตร 3x3):
+✅ [ประโยชน์ 1] = [ผลลัพธ์] ใน [เวลา]
+✅ [ประโยชน์ 2] = ประหยัด [X] บาท/เดือน
+✅ [ประโยชน์ 3] = เพิ่ม [X] เท่า
+
+---
+
+## 🏆 PROOF (18-25 วินาที) - พิสูจน์ความน่าเชื่อถือ
+
+### 📈 Social Proof Elements:
+- "ขายไปแล้ว [X,XXX] ชิ้น"
+- "Rating [X.X]/5 ดาว"
+- "[Celebrity/Expert] ใช้"
+- "Viral ในอเมริกา [X] ล้านวิว"
+
+### 🎥 Visual Proof:
+- Screenshot รีวิว
+- ตัวเลขขาย Animation
+- Celebrity photo/clip
+- Before/After comparison
+
+---
+
+## 📱 CTA (25-30 วินาที) - เรียกให้คลิก
+
+### 🎯 High-Convert CTAs:
+1. **Link in Bio:** "ลิงค์ในไบโอ + โค้ด [XXX]"
+2. **Comment Bait:** "คอมเมนต์ [คำ] รับลิงค์"
+3. **Save Action:** "Save ไว้ แล้วดูไบโอ"
+4. **Follow:** "Follow เพื่อของดีๆ แบบนี้"
+5. **Share:** "แชร์ให้เพื่อนที่ต้องการ"
+
+### ⚡ Urgency Boosters:
+- "เหลือ [X] ชิ้น วันนี้เท่านั้น!"
+- "โค้ด [XXX] หมดเที่ยงคืน!"
+- "โปรนี้ปีหน้าไม่มี!"
+
+---
+
+## 📱 Platform-Specific Tips:
+
+### TikTok:
+- ใช้เสียงเทรนด์ปัจจุบัน
+- Text Overlay ขนาดใหญ่ อ่านง่าย
+- Hashtag Trending + Niche Mix
+- Post เวลา 6-9PM
+
+### Instagram Reels:
+- First Frame สวยงาม (เพราะเป็น Thumbnail)
+- Story มีรายละเอียดเพิ่ม
+- IGTV สำหรับ Version ยาว
+- Cross-post ใน Story
+
+### YouTube Shorts:
+- Title SEO-Friendly
+- Thumbnail ชัดเจน
+- Description ใส่ Keywords
+- Pin Comment ที่มี Link
+
+---
+
+## 🎯 Psychological Triggers:
+
+### FOMO (Fear of Missing Out):
+- "โปรนี้อาจไม่มีอีก"
+- "เหลือแค่ [X] ชิ้น"
+- "ราคาพิเศษวันนี้เท่านั้น"
+
+### Social Proof:
+- "ทุกคนในออฟฟิศใช้"
+- "Viral ใน TikTok Japan"
+- "แม่ค้าในตลาดแนะนำ"
+
+### Authority:
+- "ผู้เชี่ยวชาญแนะนำ"
+- "ใช้ในโรงงาน Professional"
+- "Award ระดับโลก"
+
+### Urgency:
+- "โปรหมดเที่ยงคืนนี้"
+- "ออเดอร์วันนี้ ส่งพรุ่งนี้"
+- "สต็อกเหลือน้อย"
+
+---
+
+## 🎨 Visual Style Guide:
+
+### No-Face Content Ideas:
+1. **Hand Model:** มือเป็นตัวหลัก แสดงการใช้
+2. **POV Style:** มุมมองคนใช้
+3. **Product Focus:** สินค้าเป็นดาวเอก
+4. **Flat Lay:** วางสินค้าสวยงามมุมสูง
+5. **Comparison:** เทียบของเก่าของใหม่
+
+### Color Psychology:
+- เขียว: Natural, ปลอดภัย, ประหยัด
+- น้ำเงิน: เชื่อถือได้, คุณภาพ
+- แดง: เร่งด่วน, โปรโมชั่น
+- ทอง: หรูหรา, Premium
+- ขาว: สะอาด, เรียบง่าย
+
+---
+
+## 📊 Performance Metrics เป้าหมาย:
+
+### TikTok:
+- Views: 100K+ ภายใน 48 ชม.
+- Like Rate: >5% ของ Views
+- Share Rate: >1% ของ Views
+- Comment Rate: >0.5% ของ Views
+
+### Instagram Reels:
+- Reach: 50K+ ใน 24 ชม.
+- Saves: >2% ของ Reach
+- Shares: >1% ของ Reach
+- Profile Visits: >0.5% ของ Reach
+
+### YouTube Shorts:
+- Views: 25K+ ใน 7 วัน
+- Click-through Rate: >10%
+- Watch Time: >50%
+- Subscriber Conversion: >0.1%
+
+---
+
+## 🚀 Advanced Tactics:
+
+### Series Strategy:
+- Part 1: Problem + Hook
+- Part 2: Solution Reveal
+- Part 3: Usage Demo
+- Part 4: Results/Proof
+
+### Cross-Platform:
+- Same Content, Different Angles
+- Platform-specific Optimization
+- Link ต่อกันระหว่าง Platforms
+
+### Engagement Hacks:
+- Question ในคอมเมนต์เพื่อ Boost
+- Reply ทุกคอมเมนต์ภายใน 1 ชม.
+- Pin คอมเมนต์ที่มี Link/Info
+
+สร้าง Script ตาม Framework นี้ ให้เป็นภาษาไทย สำหรับ [สินค้าที่ระบุ] โดยเน้น Viral Elements และ Conversion</pre>
+                </div>
+
+                <div class="success-grid">
+                    <div class="success-card">
+                        <div class="success-avatar">📹</div>
+                        <div class="success-name">คุณโจ้ - TikToker</div>
+                        <div class="success-role">ทำคลิปรีวิวของใช้</div>
+                        <div class="success-result">2.5M Views/เดือน</div>
+                    </div>
+                    <div class="success-card">
+                        <div class="success-avatar">🎬</div>
+                        <div class="success-name">คุณแนน - Reels Creator</div>
+                        <div class="success-role">Content ท่องเที่ยว</div>
+                        <div class="success-result">รายได้ 45K/เดือน</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Tab -->
+        <div id="email" class="tab-content">
+            <div class="prompt-card premium">
+                <div class="prompt-header">
+                    <div class="prompt-icon">📧</div>
+                    <div class="prompt-info">
+                        <h2 class="prompt-title">Email Marketing Campaign Generator</h2>
+                        <p class="prompt-desc">สร้าง Email Sequence 40% Open Rate</p>
+                    </div>
+                </div>
+
+                <div class="prompt-stats">
+                    <div class="stat">
+                        <div class="stat-value">40%</div>
+                        <div class="stat-label">Open Rate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">15%</div>
+                        <div class="stat-label">Click Rate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">5%</div>
+                        <div class="stat-label">Conversion</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">25,000฿</div>
+                        <div class="stat-label">มูลค่า Prompt</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <span>🎯</span>
+                            <span>EMAIL MARKETING MEGA PROMPT</span>
+                        </span>
+                        <button class="copy-btn" onclick="copyPrompt(this, 'email-prompt')">
+                            <span>📋</span>
+                            <span>Copy Prompt</span>
+                        </button>
+                    </div>
+                    <pre id="email-prompt">คุณคือผู้เชี่ยวชาญ Email Marketing ที่สร้าง Email Campaigns ที่มี Open Rate 40%+ และ Click Rate 15%+
+
+## ภารกิจ: สร้าง Email Marketing Sequence สำหรับสินค้า [ชื่อสินค้า]
+
+ข้อมูลสินค้า:
+- สินค้า: [ระบุชื่อสินค้า]
+- ราคา: [ราคาปกติ] บาท (โปร [ราคาลด] บาท)
+- Target Audience: [อายุ, เพศ, ความสนใจ]
+- Campaign Goal: [Awareness/Conversion/Retention]
+
+สร้าง Email Sequence 5 ฉบับ:
+
+**Email 1: Welcome + Problem** (Day 0)
+- Subject: "ยินดีต้อนรับ! [Pain Point Question]?"
+- Hook: สร้างความสัมพันธ์ + ระบุปัญหา
+- CTA: อ่านต่อใน Email ถัดไป
+
+**Email 2: Agitate Problem** (Day 2)
+- Subject: "ทำไม [Problem] ถึงแก้ไม่หาย?"
+- Content: เจาะลึกปัญหา + ผลกระทบ
+- CTA: "มีวิธีแก้ไหม?"
+
+**Email 3: Solution Reveal** (Day 4)
+- Subject: "เจอวิธีแก้ [Problem] แล้ว!"
+- Content: แนะนำสินค้า + Benefits
+- CTA: "ดูรายละเอียด"
+
+**Email 4: Social Proof** (Day 6)
+- Subject: "[X] คนแก้ปัญหาสำเร็จแล้ว"
+- Content: รีวิว + เทสติโมเนียล
+- CTA: "ลองเหมือนคนอื่น"
+
+**Email 5: Urgency + Last Chance** (Day 8)
+- Subject: "โอกาสสุดท้าย - ราคาพิเศษหมดวันนี้"
+- Content: Scarcity + เหตุผลที่ควรตัดสินใจวันนี้
+- CTA: "สั่งเลย ก่อนหมด"
+
+## โครงสร้างแต่ละ Email:
+
+1. **Subject Line** (5-7 คำ):
+   - ใช้คำที่สร้างความอยากรู้
+   - ใส่ Pain Point หรือ Benefit
+   - หลีกเลี่ยงคำ "โปรโมชั่น"
+
+2. **Opening** (1 ย่อหน้า):
+   - เรียกชื่อ [ชื่อ]
+   - Hook ที่เกี่ยวข้องกับชีวิตประจำวัน
+
+3. **Body** (2-3 ย่อหน้า):
+   - เล่าเรื่อง/ยกตัวอย่าง
+   - Benefits ที่ชัดเจน
+   - ใช้ Bullets Points
+
+4. **CTA** (1 บรรทัด):
+   - ชัดเจน เฉพาะเจาจง
+   - สร้าง Urgency
+
+5. **Signature**:
+   - ชื่อจริง + ตำแหน่ง
+   - เพิ่มความน่าเชื่อถือ
+
+## Psychology Triggers:
+
+1. **Reciprocity**: ให้ Tips/Value ฟรีก่อน
+2. **Social Proof**: "คนอื่นซื้อแล้ว X คน"
+3. **Authority**: "ผู้เชี่ยวชาญแนะนำ"
+4. **Scarcity**: "เหลือแค่ X ชิ้น"
+5. **Loss Aversion**: "พลาดแล้วเสียดาย"
+
+## Technical Requirements:
+
+- **Subject Line**: 30-50 ตัวอักษร
+- **Preview Text**: 35-90 ตัวอักษร
+- **Word Count**: 150-300 คำ
+- **CTA Buttons**: 2-3 คำ สีโดดเด่น
+- **Mobile Friendly**: ทดสอบบนมือถือ
+
+สร้าง Email Sequence ครบ 5 ฉบับ ตามโครงสร้างนี้</pre>
+                </div>
+
+                <div class="success-grid">
+                    <div class="success-card">
+                        <div class="success-avatar">📧</div>
+                        <div class="success-name">คุณปิง - Email Marketer</div>
+                        <div class="success-role">Fashion & Beauty</div>
+                        <div class="success-result">45% Open Rate</div>
+                    </div>
+                    <div class="success-card">
+                        <div class="success-avatar">💌</div>
+                        <div class="success-name">คุณแอน - Newsletter</div>
+                        <div class="success-role">Lifestyle Products</div>
+                        <div class="success-result">25% Click Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Research Tab -->
+        <div id="research" class="tab-content">
+            <div class="prompt-card premium">
+                <div class="prompt-header">
+                    <div class="prompt-icon">🔍</div>
+                    <div class="prompt-info">
+                        <h2 class="prompt-title">Product Research Framework</h2>
+                        <p class="prompt-desc">หาสินค้าเทพ ขายง่าย คอมมิชชั่นสูง</p>
+                    </div>
+                </div>
+
+                <div class="prompt-stats">
+                    <div class="stat">
+                        <div class="stat-value">90%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">15%+</div>
+                        <div class="stat-label">Commission</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">3x</div>
+                        <div class="stat-label">Faster Research</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">20,000฿</div>
+                        <div class="stat-label">มูลค่า Framework</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <span>🎯</span>
+                            <span>PRODUCT RESEARCH MEGA FRAMEWORK</span>
+                        </span>
+                        <button class="copy-btn" onclick="copyPrompt(this, 'research-prompt')">
+                            <span>📋</span>
+                            <span>Copy Framework</span>
+                        </button>
+                    </div>
+                    <pre id="research-prompt"># 🎯 STEP 1: Market Analysis
+
+## 🔥 Trending Product Sources:
+- **AliExpress Dropshipping Center** → Best Selling
+- **Amazon Best Sellers** → Category Rankings
+- **Google Trends** → Search Volume Analysis
+- **Facebook Ad Library** → Competitor Analysis
+- **TikTok Creative Center** → Viral Products
+
+## 📊 Research Criteria Checklist:
+
+### ✅ Product Viability:
+- Search Volume: 10,000+ เดือน
+- Competition: Low-Medium (KD <30)
+- Price Range: 500-5,000 บาท
+- Problem Solving: Clear Pain Point
+- Target Age: 25-45 ปี
+
+### 💰 Commission Structure:
+- Commission Rate: 8-15%+
+- Cookie Duration: 30+ วัน
+- Average Order Value: 1,500+ บาท
+- Conversion Rate: 2%+
+- Recurring Commission: Bonus
+
+---
+
+# 🕵️ STEP 2: Competitor Analysis
+
+## 🔍 Spy on Winners:
+**Facebook Ad Library Search:**
+```
+[Product Name] + "affiliate"
+[Product Category] + "review"
+"ลดราคา" + [Product]
+```
+
+**TikTok Hashtag Research:**
+- #[ProductName]Review
+- #[Category]Thailand
+- #AffiliateMarketing
+
+## 📈 Performance Indicators:
+- Ad Running Duration: 30+ วัน
+- Engagement Rate: 5%+
+- Comment Sentiment: Positive
+- Video Views: 100K+
+- Creator Follower Count: 10K+
+
+---
+
+# 🏆 STEP 3: Product Scoring Matrix
+
+**Score 1-10 for each:**
+
+| Criteria | Weight | Score | Total |
+|----------|--------|-------|-------|
+| Market Demand | x3 | __ | __ |
+| Competition Level | x2 | __ | __ |
+| Commission Rate | x2 | __ | __ |
+| Conversion Potential | x3 | __ | __ |
+| Personal Interest | x1 | __ | __ |
+
+**Total Score: ___/110**
+- 90+: ⭐ เริ่มทันที
+- 70-89: ✅ ทดสอบได้
+- <70: ❌ Skip
+
+---
+
+# 🚀 STEP 4: Validation Process
+
+## A. Keyword Research:
+**Tools:** Ubersuggest, SEMrush, Ahrefs
+- Main Keyword: [Product Name]
+- Long-tail: [Product] รีวิว
+- Buying Intent: [Product] ราคา
+- Problem-based: แก้ปัญหา [Problem]
+
+## B. Social Listening:
+**Facebook Groups:**
+- รีวิวสินค้า Thailand
+- ขายของออนไลน์
+- [Category] แนะนำ
+
+**Question Patterns:**
+- "มีใครใช้ [Product] บ้าง?"
+- "อยากได้ [Solution] ราคาไม่แพง"
+- "[Problem] ทำยังไงดี?"
+
+---
+
+# 💡 STEP 5: Product Categories ที่ Hot
+
+## 🔥 Evergreen Winners:
+1. **Health & Beauty** (35% market share)
+   - Weight Loss, Skincare, Supplements
+   - Commission: 10-20%
+   - AOV: 1,200-3,500 บาท
+
+2. **Tech & Gadgets** (25% market share)
+   - Phone Accessories, Smart Home, Gaming
+   - Commission: 5-12%
+   - AOV: 800-8,000 บาท
+
+3. **Home & Living** (20% market share)
+   - Kitchen, Cleaning, Organization
+   - Commission: 8-15%
+   - AOV: 600-2,500 บาท
+
+4. **Fashion & Lifestyle** (15% market share)
+   - Clothing, Bags, Jewelry
+   - Commission: 12-25%
+   - AOV: 500-3,000 บาท
+
+5. **Online Courses** (5% market share)
+   - Skills, Business, Languages
+   - Commission: 30-50%
+   - AOV: 2,000-15,000 บาท
+
+---
+
+# 🎯 Research Prompt Template:
+
+```
+ฉันต้องการหาสินค้าในหมวด [CATEGORY]
+
+เกณฑ์ที่ต้องการ:
+- งบการตลาด: [X] บาท/เดือน
+- กลุ่มเป้าหมาย: [AGE] ปี [GENDER]
+- ช่องทางขาย: [PLATFORM]
+- เวลาที่มี: [X] ชม./วัน
+
+ช่วยแนะนำ 3 สินค้า พร้อม:
+1. เหตุผลที่น่าขาย
+2. กลยุทธ์การตลาด
+3. คาดการณ์รายได้
+4. ข้อควรระวัง
+5. แหล่งเรียนรู้เพิ่มเติม
+```
+
+---
+
+# 📊 Success Metrics:
+
+**Week 1-2:** Research & Setup
+- Products Researched: 20+
+- Shortlisted: 5
+- Accounts Created: 3 platforms
+
+**Week 3-4:** Testing Phase
+- Content Created: 15 pieces
+- CTR Target: >1%
+- Conversion Target: >0.5%
+
+**Month 2+:** Scaling
+- Monthly Revenue: 10,000+ บาท
+- Conversion Rate: >2%
+- ROI: >300%</pre>
+                </div>
+
+                <div class="success-grid">
+                    <div class="success-card">
+                        <div class="success-avatar">🔍</div>
+                        <div class="success-name">คุณเบม - Product Hunter</div>
+                        <div class="success-role">Gadget & Electronics</div>
+                        <div class="success-result">15 สินค้าฮิต/เดือน</div>
+                    </div>
+                    <div class="success-card">
+                        <div class="success-avatar">📊</div>
+                        <div class="success-name">คุณนิน - Data Analyst</div>
+                        <div class="success-role">Beauty & Health</div>
+                        <div class="success-result">95% Prediction Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Calendar Tab -->
+        <div id="calendar" class="tab-content">
+            <div class="prompt-card premium">
+                <div class="prompt-header">
+                    <div class="prompt-icon">📅</div>
+                    <div class="prompt-info">
+                        <h2 class="prompt-title">Content Calendar Framework</h2>
+                        <p class="prompt-desc">วางแผนคอนเทนต์ 30 วัน ใน 30 นาที</p>
+                    </div>
+                </div>
+
+                <div class="prompt-stats">
+                    <div class="stat">
+                        <div class="stat-value">10x</div>
+                        <div class="stat-label">Faster Planning</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">80%</div>
+                        <div class="stat-label">Consistency</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">5x</div>
+                        <div class="stat-label">Engagement</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">18,000฿</div>
+                        <div class="stat-label">มูลค่า System</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <span>🎯</span>
+                            <span>CONTENT CALENDAR MEGA SYSTEM</span>
+                        </span>
+                        <button class="copy-btn" onclick="copyPrompt(this, 'calendar-prompt')">
+                            <span>📋</span>
+                            <span>Copy System</span>
+                        </button>
+                    </div>
+                    <pre id="calendar-prompt"># 📅 30-Day Content Calendar Framework
+
+## 🎯 STEP 1: Content Pillars (70-20-10 Rule)
+
+### 📚 70% Educational/Value Content:
+- **Monday**: Product Comparisons
+- **Wednesday**: How-to Tutorials
+- **Friday**: Tips & Tricks
+- **Saturday**: Behind-the-Scenes
+
+### 🎪 20% Entertainment Content:
+- **Tuesday**: Trending Challenges
+- **Thursday**: Relatable Memes
+- **Sunday**: Personal Stories
+
+### 💸 10% Promotional Content:
+- **Flash Sales** (2x/month)
+- **Product Launches** (1x/month)
+- **Special Offers** (1x/month)
+
+---
+
+## 📊 Weekly Content Matrix:
+
+| Day | Time | Platform | Content Type | CTA Type |
+|-----|------|----------|--------------|----------|
+| MON | 7AM | TikTok | Product Compare | Save Post |
+| MON | 12PM | Facebook | Educational | Share |
+| MON | 7PM | Instagram | Stories Poll | Engage |
+| TUE | 8AM | TikTok | Trending | Follow |
+| TUE | 1PM | Facebook | Entertainment | React |
+| TUE | 6PM | Instagram | Reels | Save |
+| WED | 7AM | TikTok | Tutorial | Comment |
+| WED | 12PM | Facebook | How-to Guide | Share |
+| WED | 8PM | Instagram | Carousel | Swipe |
+
+---
+
+## 🚀 Content Ideas Generator:
+
+### 📝 Educational Posts (70%):
+
+#### Product Reviews:
+- "5 สิ่งที่ต้องรู้ก่อนซื้อ [Product]"
+- "[Product] vs [Competitor] ต่างกันยังไง?"
+- "ใช้ [Product] 30 วัน ผลลัพธ์..."
+- "วิธีเลือก [Product] ให้ถูกใจ"
+
+#### Tutorials:
+- "วิธีใช้ [Product] แบบมืออาชีพ"
+- "5 ข้อผิดพลาดใน การใช้ [Product]"
+- "Setup [Product] ใน 5 นาที"
+- "Maintenance [Product] เพื่อใช้ยาวๆ"
+
+### 🎪 Entertainment (20%):
+
+#### Relatable Content:
+- "POV: เมื่อ [Product] หมดพอดีต้องใช้"
+- "Types of คนที่ใช้ [Product]"
+- "[Product] User Starter Pack"
+- "Before/After ใช้ [Product]"
+
+#### Trending:
+- ใช้เสียง Trending + [Product]
+- Challenge + [Product]
+- Meme Format + [Product]
+
+### 💸 Promotional (10%):
+
+#### Sales Posts:
+- "Flash Sale 2 ชั่วโมงเท่านั้น!"
+- "Bundle Deal คุ้มสุดในเดือน"
+- "Limited Edition มาแล้ว!"
+- "ลูกค้าเก่าได้ส่วนลดพิเศษ"
+
+---
+
+## 📱 Platform-Specific Strategy:
+
+### TikTok (2-3 posts/day):
+- **Best Time**: 6AM, 12PM, 7PM, 9PM
+- **Content**: Quick Tips, Before/After, POV
+- **Duration**: 15-30 วินาที
+- **Hashtags**: 3-5 Mixed
+
+### Instagram (1-2 posts + Stories):
+- **Feed**: High-quality, Aesthetic
+- **Reels**: Educational + Entertainment
+- **Stories**: Behind-scenes, Polls, Q&A
+- **IGTV**: Long-form tutorials
+
+### Facebook (1 post/day):
+- **Format**: Longer captions, Multiple images
+- **Engagement**: Questions, Polls, Live videos
+- **Groups**: Share in relevant communities
+- **Timing**: 12PM, 3PM, 7PM
+
+---
+
+## 📊 Content Calendar Template:
+
+### Week 1: Product Introduction
+- Mon: Product comparison video
+- Tue: Unboxing + first impressions
+- Wed: Setup tutorial
+- Thu: User testimonials
+- Fri: FAQ compilation
+- Sat: Behind-the-scenes
+- Sun: Week recap + teaser
+
+### Week 2: Deep Dive Education
+- Mon: Advanced usage tips
+- Tue: Common mistakes + fixes
+- Wed: Expert interview/collaboration
+- Thu: User-generated content feature
+- Fri: Maintenance guide
+- Sat: Community highlights
+- Sun: Q&A session
+
+### Week 3: Social Proof Focus
+- Mon: Customer success stories
+- Tue: Before/after transformations
+- Wed: Expert endorsements
+- Thu: Review compilation
+- Fri: Awards/certifications
+- Sat: Community testimonials
+- Sun: Thank you post
+
+### Week 4: Conversion Push
+- Mon: Limited time offer announcement
+- Tue: Urgency content (stock levels)
+- Wed: Bonus/bundle reveals
+- Thu: Final call content
+- Fri: Flash sale
+- Sat: Social proof during sale
+- Sun: Sale recap + next preview
+
+---
+
+## 🎯 Content Creation Hacks:
+
+### Batch Production:
+- **1 Day/Week**: Shoot all videos
+- **2 Hours**: Edit all content
+- **30 Minutes**: Schedule everything
+- **Tools**: Canva, CapCut, Later
+
+### Content Recycling:
+- TikTok Video → Instagram Reel
+- Long Video → Multiple Clips
+- Blog Post → Carousel Slides
+- Live Session → Q&A Posts
+
+### Engagement Boosters:
+- Ask questions in every post
+- Create polls in Stories
+- Respond to all comments within 1 hour
+- Use call-to-actions consistently
+- Cross-promote between platforms
+
+---
+
+## 📈 Performance Tracking:
+
+### Daily Metrics:
+- **Reach**: Target +10% week-over-week
+- **Engagement Rate**: >5% average
+- **Click-through Rate**: >2%
+- **Saves/Shares**: >3% of reach
+
+### Weekly Review:
+- Top performing content types
+- Best posting times
+- Highest engagement posts
+- Conversion rates by content type
+
+### Monthly Analysis:
+- Revenue attribution by platform
+- Content ROI calculation
+- Audience growth metrics
+- Strategy optimization
+
+---
+
+## 🤖 AI Content Assistant Prompts:
+
+### Idea Generation:
+"Generate 30 content ideas for [product category] affiliate marketing focusing on [target audience] with a mix of educational, entertainment, and promotional content"
+
+### Caption Writing:
+"Write engaging caption for [platform] about [product] targeting [audience] with [tone] and include [CTA]"
+
+### Hashtag Research:
+"Find 10 relevant hashtags for [product] on [platform] mixing trending and niche tags for maximum reach"
+
+Copy template นี้ → แทนที่ [Product/Category] → ได้ Content Calendar 30 วันเต็ม!</pre>
+                </div>
+
+                <div class="success-grid">
+                    <div class="success-card">
+                        <div class="success-avatar">📅</div>
+                        <div class="success-name">คุณเจน - Content Planner</div>
+                        <div class="success-role">Multi-Platform Creator</div>
+                        <div class="success-result">500K+ Reach/เดือน</div>
+                    </div>
+                    <div class="success-card">
+                        <div class="success-avatar">⏰</div>
+                        <div class="success-name">คุณโอ๊ค - Schedule Master</div>
+                        <div class="success-role">Automation Expert</div>
+                        <div class="success-result">90% Time Saved</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JavaScript -->
+        <script>
+            function showTab(tabName) {
+                // Hide all tab contents
+                const tabContents = document.querySelectorAll('.tab-content');
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // Remove active class from all tab buttons
+                const tabButtons = document.querySelectorAll('.tab-btn');
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                });
+
+                // Show selected tab content
+                document.getElementById(tabName).classList.add('active');
+
+                // Add active class to clicked button
+                event.target.classList.add('active');
+            }
+
+            function copyPrompt(button, promptId) {
+                const promptElement = promptId ? document.getElementById(promptId) : button.parentElement.nextElementSibling;
+                const text = promptElement.textContent;
+
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '<span>✅</span><span>Copied!</span>';
+                    button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.style.background = '';
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                    button.innerHTML = '<span>❌</span><span>Error</span>';
+                    setTimeout(() => {
+                        button.innerHTML = '<span>📋</span><span>Copy</span>';
+                    }, 2000);
+                });
+            }
+
+            // Initialize first tab as active
+            document.addEventListener('DOMContentLoaded', function() {
+                const firstTab = document.querySelector('.tab-btn');
+                if (firstTab) {
+                    firstTab.classList.add('active');
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>
