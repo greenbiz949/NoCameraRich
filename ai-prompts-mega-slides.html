@@ -713,7 +713,7 @@
                             <span>🎯</span>
                             <span>FACEBOOK POST TEMPLATES ที่ทำเงินจริง</span>
                         </span>
-                        <button class="copy-btn" onclick="copyPrompt(this, 'facebook-templates')">
+                        <button class="copy-btn" onclick="copyFacebookTemplates()">
                             <span>📋</span>
                             <span>Copy Templates</span>
                         </button>
@@ -1906,6 +1906,26 @@ Copy template นี้ → แทนที่ [Product/Category] → ได้ 
                     setTimeout(() => {
                         button.innerHTML = '<span>📋</span><span>Copy</span>';
                     }, 2000);
+                });
+            }
+
+            function copyFacebookTemplates() {
+                const element = document.getElementById('facebook-templates');
+                const button = event.target.closest('.copy-btn');
+                const text = element.textContent;
+
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '<span>✅</span><span>Copied!</span>';
+                    button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.style.background = '';
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                    alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
                 });
             }
 
